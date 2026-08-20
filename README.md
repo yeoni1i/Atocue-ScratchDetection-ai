@@ -10,7 +10,7 @@ AtoCue는 Galaxy Watch의 가속도계(Accelerometer)와 자이로스코프(Gyro
 
 전체 추론 파이프라인은 다음과 같습니다.
 
-```text
+```text id="cx8jwf"
 6-axis IMU Sensor Data
         ↓
 50 Hz Sensor Sampling
@@ -65,7 +65,7 @@ Galaxy Watch의 6축 IMU 데이터를 사용합니다.
 
 모델의 최종 출력 클래스는 다음과 같습니다.
 
-```text
+```text id="79b3p2"
 0 → non_scratch
 1 → scratch
 ```
@@ -99,7 +99,7 @@ Galaxy Watch의 6축 IMU 데이터를 사용합니다.
 
 학습된 모델은 모바일 및 임베디드 환경에서 실시간 추론할 수 있도록 TensorFlow Lite 형식으로 변환합니다.
 
-```text
+```text id="qu4lrz"
 Trained Binary Model
         ↓
 TensorFlow Lite Conversion
@@ -113,7 +113,7 @@ Wear OS 애플리케이션은 `.tflite` 모델을 로드하고 센서에서 생�
 
 설정 파일에는 모델 추론에 필요한 정보가 포함됩니다.
 
-```json
+```json id="yab0oz"
 {
   "threshold": "classification threshold",
   "sample_rate": 50,
@@ -132,9 +132,7 @@ AI 모델은 **긁음 여부(Scratch / Non-Scratch)**를 판별합니다.
 
 긁음으로 판별된 이후의 긁음 강도는 AI classification과 별도로 동적 가속도 기반 로직을 통해 계산합니다.
 
-
 이를 통해 긁음 여부와 긁음 강도를 각각 독립적인 방식으로 처리합니다.
-```
 
 ## Deployment
 
@@ -147,7 +145,3 @@ AI 모델은 **긁음 여부(Scratch / Non-Scratch)**를 판별합니다.
 ## AtoCue
 
 본 AI 모델은 AtoCue의 Wear OS 기반 실시간 긁음 감지 기능을 위해 개발되었습니다.
-
-
-
-
