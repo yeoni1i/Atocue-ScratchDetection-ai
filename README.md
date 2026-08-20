@@ -136,15 +136,18 @@ AI 모델은 **긁음 여부(Scratch / Non-Scratch)**를 판별합니다.
 이를 통해 긁음 여부와 긁음 강도를 각각 독립적인 방식으로 처리합니다.
 ```
 
-
 ## Deployment
 
-최종 .tflite 모델은 AtoCue Wear OS 애플리케이션에 포함되어 Galaxy Watch에서 직접 추론하는 On-device AI 방식으로 동작합니다.
-
+최종 `.tflite` 모델은 AtoCue Wear OS 애플리케이션에 포함되어 Galaxy Watch에서 직접 추론하는 On-device AI 방식으로 동작합니다.
 
 따라서 센서 데이터 전체를 서버로 전송하여 AI 추론하는 방식이 아니라, 워치 내부에서 긁음 여부를 판별합니다.
+
 생성된 TensorFlow Lite 모델은 AtoCue Wear OS 애플리케이션에 포함되어 Galaxy Watch에서 직접 추론을 수행합니다.
 
 ## AtoCue
 
 본 AI 모델은 AtoCue의 Wear OS 기반 실시간 긁음 감지 기능을 위해 개발되었습니다.
+
+
+
+
