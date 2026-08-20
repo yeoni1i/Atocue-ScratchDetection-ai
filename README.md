@@ -43,7 +43,7 @@ Galaxy Watch의 6축 IMU 데이터를 사용합니다.
 * Window Size: `2 seconds (100 samples)`
 * Step Size: `1 second (50 samples)`
 
-2초 동안 수집된 센서 데이터를 하나의 window로 구성하고, 1초 간격의 sliding window 방식으로 지속적으로 분석합니다.
+2초 동안 수집된 센서 데이터를 하나의 window로 구성하고, 1초 간격으로 쪼개 분석합니다.
 
 ## Classification
 
@@ -132,47 +132,18 @@ AI 모델은 **긁음 여부(Scratch / Non-Scratch)**를 판별합니다.
 
 긁음으로 판별된 이후의 긁음 강도는 AI classification과 별도로 동적 가속도 기반 로직을 통해 계산합니다.
 
-```text
-TFLite Model
-    ↓
-Scratch Detection
-    ↓
-Dynamic Acceleration Analysis
-    ↓
-Scratch Intensity
-```
 
 이를 통해 긁음 여부와 긁음 강도를 각각 독립적인 방식으로 처리합니다.
 ```
 
-## File Description
-
-| File                 | Description                       |
-| -------------------- | --------------------------------- |
-| `preprocess.py`      | IMU 센서 데이터 전처리 및 feature 생성       |
-| `train_binary.py`    | Scratch / Non-Scratch 이진 분류 모델 학습 |
-| `train_tflite.py`    | TensorFlow Lite 모델 생성 및 변환        |
-| `predict_binary.py`  | 학습 모델 추론 테스트                      |
-| `predict_tflite.py`  | TFLite 모델 추론 검증                   |
-| `export_scaler.py`   | 학습 시 사용한 scaler 정보 export         |
-| `make_dummy_data.py` | 테스트용 센서 데이터 생성                    |
-
 
 ## Deployment
 
+최종 .tflite 모델은 AtoCue Wear OS 애플리케이션에 포함되어 Galaxy Watch에서 직접 추론하는 On-device AI 방식으로 동작합니다.
+
+
+따라서 센서 데이터 전체를 서버로 전송하여 AI 추론하는 방식이 아니라, 워치 내부에서 긁음 여부를 판별합니다.
 생성된 TensorFlow Lite 모델은 AtoCue Wear OS 애플리케이션에 포함되어 Galaxy Watch에서 직접 추론을 수행합니다.
-
-따라서 센서 데이터 전체를 서버로 전송하여 AI 추론하는 방식이 아니라, **워치에서 IMU 데이터를 수집하고 모델 추론을 수행하는 on-device inference 구조**를 사용합니다.
-
-```text
-Galaxy Watch
- ├─ IMU Sensor Collection
- ├─ Sliding Window
- ├─ Feature Extraction
- ├─ Standardization
- ├─ TFLite Inference
- └─ Scratch Detection
-```
 
 ## AtoCue
 
