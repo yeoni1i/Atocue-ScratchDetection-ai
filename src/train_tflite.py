@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import json
 import joblib
 import numpy as np
 import pandas as pd
@@ -14,6 +15,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.utils.class_weight import compute_class_weight
 
+CONFIG_PATH = Path(
+    "models/scratch_binary_config.json"
+)
 
 DATA_PATH = Path("data/processed/features_dataset.csv")
 
@@ -87,6 +91,7 @@ def convert_binary_label(
 
 def split_dataset(
     df: pd.DataFrame,
+    
 ):
     metadata_columns = [
         "label",
@@ -124,6 +129,14 @@ def split_dataset(
         random_state=RANDOM_STATE,
         stratify=y,
     )
+
+#Python 실제 특징 순서 출력
+    print("\n모델 입력 특징 순서")
+    for index, column in enumerate(feature_columns):
+        print(index, column)
+
+    print(f"\n특징 개수: {len(feature_columns)}")
+
 
     return (
         X,
@@ -457,15 +470,18 @@ def save_files(
         exist_ok=True,
     )
 
+    # Keras 모델 저장
     model.save(
         KERAS_MODEL_PATH
     )
 
+    # Python용 Scaler 저장
     joblib.dump(
         scaler,
         SCALER_PATH,
     )
 
+    # Python용 메타데이터 저장
     metadata = {
         "feature_columns": feature_columns,
         "class_names": {
@@ -483,6 +499,30 @@ def save_files(
         METADATA_PATH,
     )
 
+    # Wear OS 앱에서 사용할 JSON 설정 파일
+    config = {
+        "feature_columns": feature_columns,
+        "mean": scaler.mean_.tolist(),
+        "scale": scaler.scale_.tolist(),
+        "threshold": THRESHOLD,
+        "sample_rate": 50,
+        "window_size": 100,
+        "step_size": 50,
+        "class_names": {
+            "0": "non_scratch",
+            "1": "scratch",
+        },
+    }
+
+    CONFIG_PATH.write_text(
+        json.dumps(
+            config,
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
     print(
         f"Keras 모델 저장 완료: "
         f"{KERAS_MODEL_PATH}"
@@ -496,6 +536,11 @@ def save_files(
     print(
         f"Metadata 저장 완료: "
         f"{METADATA_PATH}"
+    )
+
+    print(
+        f"Config JSON 저장 완료: "
+        f"{CONFIG_PATH}"
     )
 
 

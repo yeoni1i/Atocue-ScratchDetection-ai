@@ -7,7 +7,12 @@ env/
 .vscode/
 .pytest_cache/
 .ipynb_checkpoints/
+.idea/
 
 .DS_Store
 Thumbs.db
 *.log
+
+# Dataset
+data/raw/
+data/processed/
